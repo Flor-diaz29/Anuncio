@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eaf4fd">
-<title>¡Tenemos una hermosa noticia para compartirles!</title>
-<meta name="description" content="Raspá y descubrilo 💙">
+<title>¡Tenemos una hermosa noticia para compartir!</title>
+<meta name="description" content="Raspá y descubrí el nombre de nuestro bebé 💙">
 
 <!-- Vista previa al compartir por WhatsApp / redes.
      IMPORTANTE: reemplazá TU-USUARIO y TU-REPO (en og:image y og:url)
      por la dirección real donde subas estos dos archivos. -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
-<meta property="og:title" content="¡Tenemos una hermosa noticia para compartirles!">
-<meta property="og:description" content="Raspá y descubrilo 💙">
+<meta property="og:title" content="¡Tenemos una hermosa noticia para compartir!">
+<meta property="og:description" content="Raspá y descubrí el nombre de nuestro bebé 💙">
 <meta property="og:image" content="https://flor-diaz29.github.io/Anuncio/og-cover.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -106,12 +106,15 @@
   .namezone.done .spark line { animation: zing .9s ease-out; }
   @keyframes zing { 0% { stroke-dasharray: 0 60 } 100% { stroke-dasharray: 60 0 } }
 
-  .scratch { position: relative; flex: 1; min-width: 0; height: 118px; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+  .scratch { position: relative; flex: 1; min-width: 0; height: 150px; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+  /* El nombre va en renglones; el tamaño lo ajusta fitName() para que siempre entre */
   .name {
+    display: flex; flex-direction: column; align-items: center;
     font-family: var(--round); font-weight: 700; color: var(--navy);
-    font-size: clamp(2.3rem, 11.6vw, 3.8rem); line-height: 1; letter-spacing: 0; white-space: nowrap;
+    font-size: 44px; line-height: 1.04; letter-spacing: 0;
     text-shadow: 0 3px 0 rgba(141,187,230,.55);
   }
+  .name span { display: block; white-space: nowrap; }
   .namezone.done .name { animation: pop .9s cubic-bezier(.2,1.5,.4,1); }
   @keyframes pop { 0% { transform: scale(.82); opacity: .4 } 60% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
 
@@ -294,7 +297,8 @@
         <line x1="8" y1="14" x2="32" y2="27"/><line x1="5" y1="43" x2="35" y2="43"/><line x1="10" y1="74" x2="31" y2="58"/>
       </svg>
       <div class="scratch" id="scratch">
-        <div class="name" id="name" aria-label="Lucca Vittorio">LUCCA VITTORIO</div>
+        <!-- Para cambiar el nombre: un <span> por renglón y actualizá aria-label y la frase "El nombre es ..." del script -->
+        <div class="name" id="name" aria-label="Lucca Vittorio"><span>LUCCA</span><span>VITTORIO</span></div>
         <canvas id="cover" aria-label="Zona para raspar y descubrir el nombre"></canvas>
         <div class="sheen" id="sheen"></div>
         <div class="touch" id="touch"></div>
@@ -523,7 +527,7 @@
     canvas.classList.add('gone');
     zone.classList.remove('done'); void zone.offsetWidth; zone.classList.add('done');
     hideHints();
-    live.textContent = 'El nombre es Stefano';
+    live.textContent = 'El nombre es Lucca Vittorio';
     confetti();
   }
   function reset() {
@@ -537,8 +541,21 @@
   }
   resetBtn.addEventListener('click', reset);
 
+  /* ---------- Ajuste automático del tamaño del nombre ---------- */
+  const nameEl = document.getElementById('name');
+  function fitName() {
+    const avail = wrap.clientWidth - 28;          // margen interior
+    if (avail <= 0) return;
+    nameEl.style.fontSize = '100px';              // medir con un tamaño de referencia
+    let widest = 0;
+    nameEl.querySelectorAll('span').forEach(s => { widest = Math.max(widest, s.offsetWidth); });
+    const fs = Math.max(20, Math.min(64, 100 * avail / (widest || 1)));
+    nameEl.style.fontSize = fs.toFixed(1) + 'px';
+  }
+
   let lastW = 0;
   window.addEventListener('resize', () => {
+    fitName();
     sizeFx();
     const nw = wrap.getBoundingClientRect().width;
     if (!revealed && Math.abs(nw - lastW) > 1) { lastW = nw; drawCover(); }
@@ -620,10 +637,12 @@
 
   /* ---------- Inicio ---------- */
   sizeFx();
+  fitName();
   lastW = wrap.getBoundingClientRect().width;
   drawCover();
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
+      fitName();
       lastW = wrap.getBoundingClientRect().width;
       if (!revealed && !scratching) drawCover();
     });
