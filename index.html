@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf4fd">
+<title>¡Tenemos una hermosa noticia para compartir!</title>
+<meta name="description" content="Raspá y descubrí el nombre de nuestro bebé 💙">
+
+<!-- Vista previa al compartir por WhatsApp / redes.
+     IMPORTANTE: reemplazá TU-USUARIO y TU-REPO (en og:image y og:url)
+     por la dirección real donde subas estos dos archivos. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="¡Tenemos una hermosa noticia para compartir!">
+<meta property="og:description" content="Raspá y descubrí el nombre de nuestro bebé 💙">
+<meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Osito sonriente con el texto: ¡Tenemos una hermosa noticia para compartir!">
+<meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPO/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1f3a64;
+    --navy-soft: #38598a;
+    --blue: #8dbbe6;
+    --blue-2: #bcd9f2;
+    --box: #d9e9f8;
+    --script: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+    --round: "Fredoka", "Nunito", system-ui, sans-serif;
+    --sans: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    font-family: var(--sans); color: var(--navy-soft);
+    background:
+      radial-gradient(900px 500px at 0% 0%, #e3f0fb 0%, transparent 60%),
+      radial-gradient(800px 500px at 100% 100%, #e6f1fb 0%, transparent 60%),
+      #f3f8fd;
+    display: flex; justify-content: center;
+    padding: 14px; padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* ================= TARJETA ================= */
+  .card {
+    position: relative; width: 100%; max-width: 440px; min-height: calc(100svh - 28px);
+    border-radius: 30px; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(420px 260px at 0% 0%, #eaf4fd 0%, transparent 70%),
+      radial-gradient(360px 280px at 100% 42%, #f0f7fd 0%, transparent 70%),
+      radial-gradient(420px 300px at 0% 100%, #e6f1fb 0%, transparent 70%),
+      #fdfeff;
+    box-shadow: 0 22px 54px rgba(70,120,170,.22), 0 3px 10px rgba(70,120,170,.10);
+  }
+  @media (min-width: 600px) { body { align-items: center; padding: 32px 14px; } .card { min-height: 860px; } }
+  .grain {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: multiply; opacity: .5;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .40  0 0 0 0 .50  0 0 0 0 .62  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .9s cubic-bezier(.2,.75,.2,1) forwards; animation-delay: calc(var(--d, 0) * 1ms); }
+  @keyframes rise { to { opacity: 1; transform: none } }
+
+  /* ================= HÉROE: osito + título ================= */
+  .hero { position: relative; z-index: 1; width: 100%; aspect-ratio: 440 / 215; }
+  .blanket { position: absolute; left: 0; top: 60.5%; width: 100%; aspect-ratio: 440 / 230; z-index: 0; pointer-events: none; }
+  .bear-pos { position: absolute; left: 4%; top: 5.5%; width: 45%; z-index: 2; }
+  .bear { transform-origin: 50% 100%; animation: breathe 4.6s ease-in-out infinite alternate; }
+  .bear svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 8px rgba(120,90,50,.18)); }
+  @keyframes breathe { from { transform: translateY(0) scale(1) } to { transform: translateY(-1.5%) scale(1.012) } }
+  .title { position: absolute; top: 12%; right: 2%; width: 52%; z-index: 2; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .title h1 {
+    margin: 0; font-family: var(--script); font-weight: 700; color: var(--navy);
+    font-size: clamp(1.5rem, 6.9vw, 2.3rem); line-height: 1; white-space: nowrap;
+  }
+  .title svg { display: block; width: 92%; margin: 6px auto 0; overflow: visible; }
+  .h { position: absolute; z-index: 1; pointer-events: none; animation: floaty 4.2s ease-in-out infinite alternate; }
+  .h svg { width: 100%; display: block; }
+  @keyframes floaty { from { transform: translateY(0) rotate(-6deg) } to { transform: translateY(-5px) rotate(6deg) } }
+  .beat { animation: beat 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes beat { 0%,100% { transform: scale(1) } 12% { transform: scale(1.18) } 24% { transform: scale(1) } 36% { transform: scale(1.1) } 48% { transform: scale(1) } }
+
+  /* ================= CUERPO ================= */
+  .body { position: relative; z-index: 2; padding: 0 22px 96px; text-align: center; margin-top: -2px; }
+  .txt { margin: 0 auto; max-width: 340px; font-size: 1.08rem; line-height: 1.5; font-weight: 600; color: var(--navy); text-wrap: balance; }
+
+  .date {
+    position: relative; margin: 12px auto 12px; padding: 15px 12px; border-radius: 30px;
+    background: linear-gradient(180deg, #d6e8f9, #c8defa 130%);
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    box-shadow: 0 8px 18px rgba(110,160,210,.2);
+  }
+  .date::after { content: ""; position: absolute; inset: 6px; border-radius: 24px; border: 2px dashed rgba(105,155,210,.7); pointer-events: none; }
+  .date svg { width: clamp(30px, 9vw, 46px); flex: none; }
+  .date span { font-family: var(--round); font-weight: 600; font-size: clamp(1.4rem, 6.8vw, 2.25rem); color: var(--navy); letter-spacing: 0; white-space: nowrap; }
+
+  /* ---- nombre con raspadita ---- */
+  .namezone { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 14px -4px 0; }
+  .spark { width: 34px; flex: none; overflow: visible; }
+  .spark.r { transform: scaleX(-1); }
+  .spark line { stroke: var(--blue); stroke-width: 7; stroke-linecap: round; }
+  .namezone.done .spark line { animation: zing .9s ease-out; }
+  @keyframes zing { 0% { stroke-dasharray: 0 60 } 100% { stroke-dasharray: 60 0 } }
+
+  .scratch { position: relative; flex: 1; min-width: 0; height: 118px; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+  .name {
+    font-family: var(--round); font-weight: 700; color: var(--navy);
+    font-size: clamp(2.3rem, 11.6vw, 3.8rem); line-height: 1; letter-spacing: 0; white-space: nowrap;
+    text-shadow: 0 3px 0 rgba(141,187,230,.55);
+  }
+  .namezone.done .name { animation: pop .9s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes pop { 0% { transform: scale(.82); opacity: .4 } 60% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
+
+  #cover {
+    position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 28px;
+    touch-action: none; cursor: grab; transition: opacity 1.1s ease;
+    box-shadow: 0 10px 22px rgba(100,150,205,.35), 0 0 0 3px rgba(255,255,255,.9);
+    animation: invite 2.8s ease-in-out infinite;
+  }
+  #cover.gone { opacity: 0; pointer-events: none; animation: none; }
+  @keyframes invite {
+    0%,100% { box-shadow: 0 10px 22px rgba(100,150,205,.35), 0 0 0 3px rgba(255,255,255,.9), 0 0 0 3px rgba(141,187,230,.55) }
+    50%     { box-shadow: 0 10px 22px rgba(100,150,205,.35), 0 0 0 3px rgba(255,255,255,.9), 0 0 0 13px rgba(141,187,230,0) }
+  }
+  .sheen {
+    position: absolute; inset: 0; border-radius: 28px; pointer-events: none; transition: opacity .4s;
+    background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.7) 50%, transparent 62%);
+    background-size: 260% 100%; animation: sheen 3.4s ease-in-out infinite;
+  }
+  @keyframes sheen { 0% { background-position: 130% 0 } 60%,100% { background-position: -30% 0 } }
+  .touch {
+    position: absolute; left: 12%; top: 66%; width: 30px; height: 30px; border-radius: 50%; pointer-events: none;
+    background: rgba(255,255,255,.9); box-shadow: 0 0 0 7px rgba(255,255,255,.4), 0 4px 10px rgba(50,90,140,.28);
+    animation: swipe 2.6s ease-in-out infinite; transition: opacity .3s;
+  }
+  @keyframes swipe {
+    0% { transform: translateX(0) scale(1); opacity: 0 }
+    15% { opacity: 1 } 25% { transform: translateX(0) scale(.88) }
+    75% { opacity: 1; transform: translateX(120px) scale(.88) }
+    100% { transform: translateX(120px) scale(1); opacity: 0 }
+  }
+  .hide { opacity: 0 !important; }
+
+  .under { display: block; width: 210px; margin: 2px auto 0; overflow: visible; }
+  .reset {
+    appearance: none; border: 0; background: none; cursor: pointer; margin: 4px 0 14px;
+    font: 700 .8rem var(--sans); color: var(--navy-soft); opacity: .75; padding: 6px 14px; border-radius: 99px;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(56,89,138,.4);
+  }
+  .reset:hover, .reset:focus-visible { opacity: 1; background: rgba(141,187,230,.2); outline: none; }
+
+  /* ---- cajitas de información ---- */
+  .row {
+    display: grid; grid-template-columns: 46px 1.5px 1fr; gap: 14px; align-items: center; text-align: left;
+    padding: 16px 18px; margin: 14px 0 0; border-radius: 26px;
+    background: linear-gradient(180deg, #e0eefb, #d3e5f7);
+    box-shadow: 0 7px 16px rgba(110,160,210,.16), 0 1px 0 rgba(255,255,255,.8) inset;
+  }
+  .row .vl { align-self: stretch; min-height: 44px; background: var(--navy); opacity: .85; border-radius: 2px; }
+  .row .ic { width: 42px; height: 42px; justify-self: center; overflow: visible; }
+  .row h3 { margin: 0 0 3px; font: 800 1.12rem/1.2 var(--sans); color: var(--navy); }
+  .row p { margin: 0; font: 600 .95rem/1.38 var(--sans); color: #2c4770; }
+  .row p + p { margin-top: 7px; font-weight: 800; color: var(--navy); }
+  .row.warn { background: linear-gradient(180deg, #fff1cd, #fbe6ae); box-shadow: 0 7px 16px rgba(230,190,90,.22), 0 1px 0 rgba(255,255,255,.8) inset; }
+  .tag { display: inline-block; margin-bottom: 6px; padding: 3px 14px; border-radius: 99px; background: #f9d98a; font: 800 1rem var(--sans); letter-spacing: .04em; color: var(--navy); }
+  .row.warn .big { margin: 0; font: 800 1.12rem/1.25 var(--sans); color: var(--navy); }
+  .row.warn .big b { font-weight: 800; }
+  .row.warn .small { margin-top: 3px; font-weight: 600; font-size: .93rem; color: #2c4770; }
+  .row.warn .ic .sp { animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+
+  /* ---- gracias ---- */
+  .thanks { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 30px auto 0; max-width: 360px; }
+  .thanks p {
+    margin: 0; font-family: var(--script); font-weight: 700; color: var(--navy);
+    font-size: clamp(1.6rem, 7.2vw, 2rem); line-height: 1.08; text-wrap: balance; text-align: center;
+  }
+  .thanks svg { width: 40px; flex: none; overflow: visible; }
+
+  .cloud { position: absolute; z-index: 1; pointer-events: none; bottom: 0; }
+  .cloud.l { left: -34px; bottom: -26px; width: 170px; }
+  .cloud.r { right: -40px; bottom: -22px; width: 150px; }
+  .cloud svg { display: block; width: 100%; }
+
+  #fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { opacity: 1; transform: none; animation: none; }
+    .bear, .h, .beat, .sheen, .touch, #cover, .row.warn .ic .sp, .namezone.done .name, .namezone.done .spark line { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="heart" d="M12 21C5 15 1 11.5 1 7a5.5 5.5 0 0 1 11-1.5A5.5 5.5 0 0 1 23 7c0 4.5-4 8-11 14z"/>
+    <linearGradient id="blkG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3e6f8"/><stop offset=".35" stop-color="#e3f0fb"/><stop offset="1" stop-color="#f6fafe" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cloudB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eaf9"/><stop offset="1" stop-color="#c3dbf3"/></linearGradient>
+    <radialGradient id="furG" cx=".45" cy=".35" r=".8">
+      <stop offset="0" stop-color="#f7dba8"/><stop offset=".6" stop-color="#eabd7f"/><stop offset="1" stop-color="#d9a566"/>
+    </radialGradient>
+    <filter id="fuzzy" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5"/>
+    </filter>
+  </defs>
+</svg>
+
+<main class="card" id="card">
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===== Héroe ===== -->
+  <header class="hero">
+    <svg class="blanket" viewBox="0 0 440 230" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 66 C 40 40, 92 30, 152 46 C 212 62, 252 72, 312 58 C 372 44, 412 30, 440 42 V 230 H 0 Z" fill="url(#blkG)"/>
+      <path d="M0 66 C 40 40, 92 30, 152 46 C 212 62, 252 72, 312 58 C 372 44, 412 30, 440 42" fill="none" stroke="#a9cbe9" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>
+    </svg>
+
+    <!-- corazones decorativos -->
+    <span class="h" style="left:1.5%;top:2%;width:6%;"><svg viewBox="0 0 24 22"><use href="#heart" fill="#9cc6ec"/></svg></span>
+    <span class="h" style="left:41%;top:1%;width:7.5%;animation-delay:-1.4s"><svg viewBox="0 0 24 22"><use href="#heart" fill="#8dbbe6"/></svg></span>
+    <span class="h" style="left:37%;top:34%;width:4.5%;animation-delay:-2.4s"><svg viewBox="0 0 24 22"><use href="#heart" fill="#a9cdee"/></svg></span>
+    <span class="h" style="left:1%;top:40%;width:6.5%;animation-delay:-.6s"><svg viewBox="0 0 24 22"><use href="#heart" fill="#9cc6ec"/></svg></span>
+
+    <div class="bear-pos rise" style="--d:100" aria-hidden="true"><div class="bear">
+      <svg viewBox="0 0 200 178">
+        <g filter="url(#fuzzy)">
+          <circle cx="48" cy="42" r="26" fill="url(#furG)"/>
+          <circle cx="156" cy="34" r="26" fill="url(#furG)"/>
+          <ellipse cx="102" cy="92" rx="74" ry="64" fill="url(#furG)"/>
+        </g>
+        <circle cx="50" cy="45" r="14" fill="#f3cdb0"/>
+        <circle cx="154" cy="37" r="14" fill="#f3cdb0"/>
+        <g stroke="#cf9a5a" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".38">
+          <path d="M70 44q4-7 9 0M96 34q4-7 9 0M122 42q4-7 9 0M82 56q3-6 8 0M112 54q3-6 8 0M50 76q3-6 8 0M148 70q3-6 8 0"/>
+        </g>
+        <ellipse cx="104" cy="113" rx="33" ry="24" fill="#f8e6c9"/>
+        <path d="M95 99q9-6 18 0q-2 10-9 11q-7-1-9-11z" fill="#6a4630"/>
+        <ellipse cx="101" cy="99" rx="3.6" ry="1.6" fill="#fff" opacity=".4"/>
+        <path d="M104 110v6M104 116q-8 9-17 0M104 116q8 9 17 0" stroke="#6a4630" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M58 83q11-12 23 0M128 81q11-12 23 0" stroke="#4a3226" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <circle cx="62" cy="107" r="12" fill="#f2a98f" opacity=".45"/>
+        <circle cx="146" cy="105" r="12" fill="#f2a98f" opacity=".45"/>
+        <!-- patitas -->
+        <g filter="url(#fuzzy)">
+          <ellipse cx="62" cy="160" rx="30" ry="19" fill="url(#furG)"/>
+          <ellipse cx="152" cy="155" rx="28" ry="18" fill="url(#furG)"/>
+        </g>
+        <g stroke="#c48e57" stroke-width="2" stroke-linecap="round" opacity=".6">
+          <path d="M51 151v8M63 149v9M75 151v8M141 146v8M153 144v9M165 146v8"/>
+        </g>
+      </svg>
+    </div></div>
+
+    <div class="title">
+      <h1 class="rise" style="--d:250">¡Tenemos una<br>hermosa noticia<br>para compartir!</h1>
+      <svg class="rise" style="--d:400" viewBox="0 0 200 28" aria-hidden="true">
+        <path d="M6 15 H78" stroke="#1f3a64" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M122 15 H194" stroke="#1f3a64" stroke-width="2.4" stroke-linecap="round"/>
+        <use class="beat" href="#heart" x="86" y="3" width="28" height="26" fill="none" stroke="#1f3a64" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- ===== Cuerpo ===== -->
+  <section class="body">
+    <p class="txt rise" style="--d:500">Con muchísima emoción queremos contarles que el día</p>
+
+    <div class="date rise" style="--d:620">
+      <svg viewBox="0 0 52 52" aria-hidden="true">
+        <rect x="5" y="10" width="36" height="32" rx="6" fill="none" stroke="#1f3a64" stroke-width="3.2"/>
+        <path d="M5 19h36" stroke="#1f3a64" stroke-width="3.2"/>
+        <path d="M15 5v10M31 5v10" stroke="#1f3a64" stroke-width="3.2" stroke-linecap="round"/>
+        <g fill="#1f3a64"><rect x="11" y="24" width="5.5" height="5.5" rx="1.2"/><rect x="20.5" y="24" width="5.5" height="5.5" rx="1.2"/><rect x="30" y="24" width="5.5" height="5.5" rx="1.2"/><rect x="11" y="33" width="5.5" height="5.5" rx="1.2"/><rect x="20.5" y="33" width="5.5" height="5.5" rx="1.2"/></g>
+        <circle cx="40" cy="40" r="10.5" fill="#cfe3f6" stroke="#1f3a64" stroke-width="3.2"/>
+        <path d="M40 34v6.5l3.8 2.4" fill="none" stroke="#1f3a64" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>29 de Diciembre</span>
+    </div>
+
+    <p class="txt rise" style="--d:740">tenemos programada la cesárea para recibir a nuestro pequeño</p>
+
+    <!-- NOMBRE con raspadita -->
+    <div class="namezone rise" id="namezone" style="--d:860">
+      <svg class="spark l" viewBox="0 0 44 84" aria-hidden="true">
+        <line x1="8" y1="14" x2="32" y2="27"/><line x1="5" y1="43" x2="35" y2="43"/><line x1="10" y1="74" x2="31" y2="58"/>
+      </svg>
+      <div class="scratch" id="scratch">
+        <div class="name" id="name" aria-label="Stefano">STEFANO</div>
+        <canvas id="cover" aria-label="Zona para raspar y descubrir el nombre"></canvas>
+        <div class="sheen" id="sheen"></div>
+        <div class="touch" id="touch"></div>
+      </div>
+      <svg class="spark r" viewBox="0 0 44 84" aria-hidden="true">
+        <line x1="8" y1="14" x2="32" y2="27"/><line x1="5" y1="43" x2="35" y2="43"/><line x1="10" y1="74" x2="31" y2="58"/>
+      </svg>
+    </div>
+    <svg class="under rise" style="--d:940" viewBox="0 0 210 30" aria-hidden="true">
+      <path d="M4 15 H84" stroke="#1f3a64" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+      <path d="M126 15 H206" stroke="#1f3a64" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+      <use class="beat" href="#heart" x="92" y="3" width="26" height="24" fill="none" stroke="#1f3a64" stroke-width="1.7" stroke-linejoin="round"/>
+    </svg>
+    <button class="reset rise" style="--d:980" id="reset" type="button">Volver a cubrir</button>
+    <div class="sr" id="live" aria-live="polite"></div>
+
+    <p class="txt rise" style="--d:1050">Su llegada está cada vez más cerca y estamos muy felices de poder compartir este momento tan especial con ustedes.</p>
+
+    <div class="row rise" style="--d:1150">
+      <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C12.8 3 7.5 8.4 7.5 15.2 7.5 24 20 37 20 37s12.5-13 12.5-21.8C32.5 8.4 27.200 3 20 3z" fill="#1f3a64"/><circle cx="20" cy="15" r="5" fill="#d9e9f8"/></svg>
+      <span class="vl"></span>
+      <div><h3>Lugar:</h3><p>Hospital Austral.</p></div>
+    </div>
+
+    <div class="row rise" style="--d:1250">
+      <svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#1f3a64" stroke-width="3.4"/><path d="M20 10v10.5l6.500 4" fill="none" stroke="#1f3a64" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="vl"></span>
+      <div>
+        <h3>Horario de visitas:</h3>
+        <p>Se informará el mismo día del nacimiento, una vez que tengamos confirmada la organización de las visitas.</p>
+        <p>Visitas permitidas hasta las 20:00 hs.</p>
+      </div>
+    </div>
+
+    <div class="row warn rise" style="--d:1350">
+      <svg class="ic" viewBox="0 0 48 44" aria-hidden="true">
+        <path d="M24 5L44 39H4z" fill="none" stroke="#1f3a64" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M24 17v11" stroke="#1f3a64" stroke-width="3.8" stroke-linecap="round"/><circle cx="24" cy="33.500" r="2.200" fill="#1f3a64"/>
+        <g class="sp" stroke="#f2b83d" stroke-width="2.6" stroke-linecap="round"><path d="M5 6l6 3M2 14l7 1"/></g>
+      </svg>
+      <span class="vl"></span>
+      <div>
+        <span class="tag">IMPORTANTE:</span>
+        <p class="big">No olviden llevar sus <b>DNI,</b></p>
+        <p class="small">ya que serán necesarios para poder ingresar al hospital.</p>
+      </div>
+    </div>
+
+    <div class="thanks rise" style="--d:1450">
+      <p>¡Gracias por acompañarnos en esta etapa tan especial!</p>
+      <svg viewBox="0 0 24 22" aria-hidden="true"><use class="beat" href="#heart" fill="none" stroke="#1f3a64" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+
+  <!-- nubes y corazones inferiores -->
+  <div class="cloud l" aria-hidden="true">
+    <svg viewBox="0 0 170 100"><g fill="url(#cloudB)"><circle cx="40" cy="66" r="32"/><circle cx="86" cy="48" r="40"/><circle cx="128" cy="68" r="30"/><rect x="40" y="62" width="100" height="36" rx="18"/></g></svg>
+  </div>
+  <div class="cloud r" aria-hidden="true">
+    <svg viewBox="0 0 150 100"><g fill="url(#cloudB)"><circle cx="38" cy="70" r="28"/><circle cx="80" cy="50" r="38"/><circle cx="118" cy="72" r="28"/><rect x="30" y="64" width="100" height="34" rx="17"/></g></svg>
+  </div>
+  <span class="h" style="left:46%;bottom:4.5%;width:5%;animation-delay:-1s;z-index:2"><svg viewBox="0 0 24 22"><use href="#heart" fill="#9cc6ec"/></svg></span>
+  <span class="h" style="right:6%;bottom:13%;width:5.5%;animation-delay:-2s;z-index:2"><svg viewBox="0 0 24 22"><use href="#heart" fill="#8dbbe6"/></svg></span>
+  <span class="h" style="left:13%;bottom:15%;width:4.5%;animation-delay:-3s;z-index:2"><svg viewBox="0 0 24 22"><use href="#heart" fill="#a9cdee"/></svg></span>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  'use strict';
+
+  const THRESHOLD = 0.6;   // porcentaje raspado necesario para revelar
+  const BRUSH = 40;        // grosor del "dedo" en px CSS
+
+  const zone   = document.getElementById('namezone');
+  const wrap   = document.getElementById('scratch');
+  const canvas = document.getElementById('cover');
+  const ctx    = canvas.getContext('2d', { willReadFrequently: true });
+  const sheen  = document.getElementById('sheen');
+  const touch  = document.getElementById('touch');
+  const live   = document.getElementById('live');
+  const resetBtn = document.getElementById('reset');
+
+  let w = 0, h = 0, dpr = 1;
+  let revealed = false, scratching = false, last = null, lastCheck = 0;
+
+  function heartPath(c, s) {
+    c.beginPath();
+    c.moveTo(0, s * .38);
+    c.bezierCurveTo(-s * 1.1, -s * .3, -s * .55, -s * 1.0, 0, -s * .38);
+    c.bezierCurveTo(s * .55, -s * 1.0, s * 1.1, -s * .3, 0, s * .38);
+    c.closePath();
+  }
+  function sparkle(x, y, s, a) {
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = `rgba(255,255,255,${a || .9})`;
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) {
+      const rad = i % 2 ? s * .22 : s, ang = i * Math.PI / 4;
+      ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  /* ---------- Capa de foil celeste plateado ---------- */
+  function drawCover() {
+    dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const r = wrap.getBoundingClientRect();
+    w = r.width; h = r.height;
+    canvas.width  = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0.00, '#cfe4f7');
+    g.addColorStop(0.25, '#f2f9fe');
+    g.addColorStop(0.50, '#a6c9e9');
+    g.addColorStop(0.75, '#e2effa');
+    g.addColorStop(1.00, '#b3d2ee');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+    const irid = ctx.createLinearGradient(0, h, w, 0);
+    irid.addColorStop(0.0, 'rgba(255,205,225,.16)');
+    irid.addColorStop(0.5, 'rgba(205,240,255,.24)');
+    irid.addColorStop(1.0, 'rgba(255,240,190,.20)');
+    ctx.fillStyle = irid; ctx.fillRect(0, 0, w, h);
+
+    // corazoncitos en relieve
+    ctx.save();
+    for (let y = 14, row = 0; y < h + 20; y += 30, row++) {
+      for (let x = (row % 2 ? 22 : 0) + 10; x < w + 20; x += 44) {
+        ctx.save(); ctx.translate(x, y);
+        heartPath(ctx, 6.5);
+        ctx.fillStyle = 'rgba(255,255,255,.32)'; ctx.fill();
+        ctx.restore();
+      }
+    }
+    ctx.restore();
+
+    // vetas y grano
+    for (let y = 0; y < h; y += 2) {
+      ctx.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.09)' : 'rgba(60,100,150,.05)';
+      ctx.fillRect(0, y, w, 1);
+    }
+    const dots = Math.round(w * h / 5);
+    for (let i = 0; i < dots; i++) {
+      ctx.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.28)' : 'rgba(50,90,140,.14)';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.2, 1.2);
+    }
+    for (let i = 0; i < 16; i++) sparkle(Math.random() * w, Math.random() * h, 3 + Math.random() * 5, .85);
+
+    // filete interior
+    ctx.save();
+    ctx.setLineDash([2, 5]); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,.85)';
+    ctx.strokeRect(9, 9, w - 18, h - 18);
+    ctx.restore();
+
+    // texto
+    const fs = Math.max(15, Math.min(21, w / 15));
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `800 ${fs}px "Nunito", system-ui, sans-serif`;
+    ['Raspa acá para', 'descubrir el nombre'].forEach((t, i) => {
+      const y = h / 2 + (i - .5) * (fs * 1.45);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText(t, w / 2 + 1, y + 1.6);
+      ctx.fillStyle = '#2d5280';              ctx.fillText(t, w / 2, y);
+    });
+    sparkle(26, 24, 8); sparkle(w - 26, h - 24, 8); sparkle(w - 28, 26, 5); sparkle(28, h - 26, 5);
+  }
+
+  /* ---------- Raspado ---------- */
+  function pos(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function scratchTo(p) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.lineWidth = BRUSH;
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x + .01, p.y + .01); ctx.stroke();
+    last = p;
+  }
+  function percentCleared() {
+    const { width, height } = canvas;
+    const data = ctx.getImageData(0, 0, width, height).data;
+    const step = 4;
+    let clear = 0, total = 0;
+    for (let y = 0; y < height; y += step) {
+      for (let x = 0; x < width; x += step) {
+        total++;
+        if (data[(y * width + x) * 4 + 3] < 128) clear++;
+      }
+    }
+    return clear / total;
+  }
+  function check(force) {
+    const now = performance.now();
+    if (!force && now - lastCheck < 140) return;
+    lastCheck = now;
+    if (percentCleared() >= THRESHOLD) reveal();
+  }
+  function hideHints() { sheen.classList.add('hide'); touch.classList.add('hide'); }
+
+  canvas.addEventListener('pointerdown', e => {
+    if (revealed) return;
+    e.preventDefault();
+    scratching = true;
+    canvas.setPointerCapture(e.pointerId);
+    last = pos(e); scratchTo(last); hideHints();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!scratching || revealed) return;
+    e.preventDefault();
+    scratchTo(pos(e)); check(false);
+  });
+  const end = () => { if (scratching) { scratching = false; if (!revealed) check(true); } };
+  canvas.addEventListener('pointerup', end);
+  canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+  /* ---------- Revelar / reiniciar ---------- */
+  function reveal() {
+    if (revealed) return;
+    revealed = true; scratching = false;
+    canvas.classList.add('gone');
+    zone.classList.remove('done'); void zone.offsetWidth; zone.classList.add('done');
+    hideHints();
+    live.textContent = 'El nombre es Stefano';
+    confetti();
+  }
+  function reset() {
+    revealed = false; scratching = false;
+    stopConfetti();
+    canvas.classList.remove('gone');
+    zone.classList.remove('done');
+    sheen.classList.remove('hide'); touch.classList.remove('hide');
+    live.textContent = '';
+    drawCover();
+  }
+  resetBtn.addEventListener('click', reset);
+
+  let lastW = 0;
+  window.addEventListener('resize', () => {
+    sizeFx();
+    const nw = wrap.getBoundingClientRect().width;
+    if (!revealed && Math.abs(nw - lastW) > 1) { lastW = nw; drawCover(); }
+  });
+
+  /* ---------- Confeti: estrellitas y corazones ---------- */
+  const fx = document.getElementById('fx');
+  const fctx = fx.getContext('2d');
+  const COLORS = ['#8dbbe6', '#bcd9f2', '#6aa5db', '#f4cf6b', '#f7e2a0', '#3d6aa3', '#a9cdee'];
+  let parts = [], raf = 0, t0 = 0;
+
+  function sizeFx() {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    fx.width = innerWidth * d; fx.height = innerHeight * d;
+    fctx.setTransform(d, 0, 0, d, 0, 0);
+  }
+  function starPath(c, r) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 ? r * .45 : r, a = -Math.PI / 2 + i * Math.PI / 5;
+      c.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    c.closePath();
+  }
+  function burst(cx, cy, spread, n, power) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * power, k = Math.random();
+      parts.push({
+        x: cx + (Math.random() - .5) * spread, y: cy,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 5,
+        g: .15 + Math.random() * .08, size: 5 + Math.random() * 9,
+        rot: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+        color: COLORS[(Math.random() * COLORS.length) | 0],
+        shape: k < .45 ? 'star' : k < .8 ? 'heart' : 'dot'
+      });
+    }
+  }
+  function confetti() {
+    stopConfetti();
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const r = wrap.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    burst(cx, cy, r.width * .6, reduce ? 40 : 130, 8);
+    if (!reduce) {
+      setTimeout(() => { if (revealed) burst(r.left, cy, 10, 45, 9); }, 280);
+      setTimeout(() => { if (revealed) burst(r.right, cy, 10, 45, 9); }, 420);
+    }
+    t0 = performance.now();
+    raf = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    const elapsed = now - t0;
+    const fade = Math.max(0, Math.min(1, (4800 - elapsed) / 1300));
+    parts.forEach(p => {
+      p.vy += p.g; p.vx *= .992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      fctx.save();
+      fctx.globalAlpha = fade;
+      fctx.translate(p.x, p.y); fctx.rotate(p.rot);
+      fctx.fillStyle = p.color;
+      if (p.shape === 'star') { starPath(fctx, p.size); fctx.fill(); }
+      else if (p.shape === 'heart') { fctx.beginPath();
+        const s = p.size * .8;
+        fctx.moveTo(0, s * .38);
+        fctx.bezierCurveTo(-s * 1.1, -s * .3, -s * .55, -s * 1.0, 0, -s * .38);
+        fctx.bezierCurveTo(s * .55, -s * 1.0, s * 1.1, -s * .3, 0, s * .38);
+        fctx.fill(); }
+      else { fctx.beginPath(); fctx.arc(0, 0, p.size * .4, 0, 6.28); fctx.fill(); }
+      fctx.restore();
+    });
+    parts = parts.filter(p => p.y < innerHeight + 40);
+    if (elapsed < 4800 && parts.length) raf = requestAnimationFrame(tick);
+    else stopConfetti();
+  }
+  function stopConfetti() {
+    cancelAnimationFrame(raf); parts = [];
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+  }
+
+  /* ---------- Inicio ---------- */
+  sizeFx();
+  lastW = wrap.getBoundingClientRect().width;
+  drawCover();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      lastW = wrap.getBoundingClientRect().width;
+      if (!revealed && !scratching) drawCover();
+    });
+  }
+})();
+</script>
+</body>
+</html>
